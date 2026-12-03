@@ -2,12 +2,11 @@
 <p align="center"><strong>SEE THE WORLD. UNDERSTAND IT. REACT.</strong></p>
 
 <p align="center">
-  <img src="[https://img.shields.io/badge/PROJECT-ROBOTICS-0B1220?style=for-the-badge&labelColor=0B1220](https://img.shields.io//badge//PROJECT-ROBOTICS-0B1220?style=for-the-badge&labelColor=0B1220)" alt="Project Robotics" />
-  <img src="[https://img.shields.io/badge/COMPUTER_VISION-OPENCV-38BDF8?style=for-the-badge&labelColor=0B1220](https://img.shields.io/badge/COMPUTER_VISION-OPENCV-38BDF8?style=for-the-badge&labelColor=0B1220)" alt="Computer Vision OpenCV" />
-  <img src="[https://img.shields.io/badge/ROBOTICS-ROS_2-8B5CF6?style=for-the-badge&labelColor=0B1220](https://img.shields.io/badge/ROBOTICS-ROS_2-8B5CF6?style=for-the-badge&labelColor=0B1220)" alt="Robotics ROS 2" />
-  <img src="[https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-22C55E?style=for-the-badge&labelColor=0B1220](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-22C55E?style=for-the-badge&labelColor=0B1220)" alt="Status In Development" />
+<img src="https://img.shields.io/badge/PROJECT-ROBOTICS-0B1220?style=for-the-badge&labelColor=0B1220" />
+<img src="https://img.shields.io/badge/COMPUTER_VISION-OPENCV-38BDF8?style=for-the-badge&labelColor=0B1220" />
+<img src="https://img.shields.io/badge/ROBOTICS-ROS_2-8B5CF6?style=for-the-badge&labelColor=0B1220" />
+<img src="https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-22C55E?style=for-the-badge&labelColor=0B1220" />
 </p>
-
 <p align="center">
   <img src="docs/images/hero.gif" width="100%" alt="VISION BOT - Autonomous Robot Perception Demo" />
 </p>
