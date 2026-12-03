@@ -18,12 +18,12 @@
 </p>
 
 <p align="center">
-<a href="#-overview">Overview</a> •
-<a href="#-features">Features</a> •
-<a href="#-architecture">Architecture</a> •
-<a href="#-demo">Demo</a> •
-<a href="#-installation">Installation</a> •
-<a href="#-team">Team</a>
+<a href="#overview">Overview</a> •
+<a href="#features">Features</a> •
+<a href="#architecture">Architecture</a> •
+<a href="#demo">Demo</a> •
+<a href="#installation">Installation</a> •
+<a href="#team">Team</a>
 </p>
 
 ---
@@ -124,7 +124,7 @@ flowchart TB
 
 ## ◈ 04 — TECHNOLOGY STACK
 
-<p align="center">
+<!-- <p align="center">
 <img src="https://skillicons.dev/icons?i=python,opencv,linux,git,github" alt="Technology stack" />
 </p>
 | Technology | Purpose |
@@ -136,8 +136,25 @@ flowchart TB
 | **Gazebo** | Simulation environment |
 | **RViz 2** | Robotics visualization |
 | **NumPy** | Numerical operations |
-| **YOLO** | Optional advanced object detection |
+| **YOLO** | Optional advanced object detection | -->
+## ◈ 04 — TECHNOLOGY STACK
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Python_3-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3" />
+  <img src="https://img.shields.io/badge/ROS_2-22314E?style=for-the-badge&logo=ros&logoColor=white" alt="ROS 2" />
+  <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" alt="OpenCV" />
+  <img src="https://img.shields.io/badge/Gazebo-FF6F00?style=for-the-badge&logo=gazebo&logoColor=white" alt="Gazebo" />
+  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy" />
+  <img src="https://img.shields.io/badge/Ubuntu_Linux-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Ubuntu" />
+</p>
+
+| Layer | Technology | Role in Pipeline |
+| :--- | :--- | :--- |
+| **Core Language** | **Python 3** | Primary implementation for ROS 2 nodes and CV logic |
+| **Computer Vision** | **OpenCV**, **NumPy** | Frame preprocessing, segmentation, contour & obstacle detection |
+| **Robotics Middleware** | **ROS 2**, **`cv_bridge`** | Node communication, topic pub/sub, ROS↔OpenCV image conversion |
+| **Simulation & Viz** | **Gazebo**, **RViz 2** | Virtual robot/camera simulation and real-time data visualization |
+| **Optional AI** | **YOLO** | Extended object classification (phase 2 enhancement) |
 ---
 
 <a id="demo"></a>
