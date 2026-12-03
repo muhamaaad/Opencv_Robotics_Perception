@@ -122,21 +122,7 @@ flowchart TB
 
 ---
 
-## ◈ 04 — TECHNOLOGY STACK
 
-<!-- <p align="center">
-<img src="https://skillicons.dev/icons?i=python,opencv,linux,git,github" alt="Technology stack" />
-</p>
-| Technology | Purpose |
-| :--- | :--- |
-| **Python 3** | Main programming language |
-| **OpenCV** | Computer vision and image processing |
-| **ROS 2** | Robotics middleware |
-| **cv_bridge** | ROS image conversion |
-| **Gazebo** | Simulation environment |
-| **RViz 2** | Robotics visualization |
-| **NumPy** | Numerical operations |
-| **YOLO** | Optional advanced object detection | -->
 ## ◈ 04 — TECHNOLOGY STACK
 
 <p align="center">
