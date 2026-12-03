@@ -18,12 +18,12 @@
 </p>
 
 <p align="center">
-  <a href="#overview">Overview</a> •
-  <a href="#features">Features</a> •
-  <a href="#architecture">Architecture</a> •
-  <a href="#demo">Demo</a> •
-  <a href="#installation">Installation</a> •
-  <a href="#team">Team</a>
+<a href="#-overview">Overview</a> •
+<a href="#-features">Features</a> •
+<a href="#-architecture">Architecture</a> •
+<a href="#-demo">Demo</a> •
+<a href="#-installation">Installation</a> •
+<a href="#-team">Team</a>
 </p>
 
 ---
@@ -125,9 +125,8 @@ flowchart TB
 ## ◈ 04 — TECHNOLOGY STACK
 
 <p align="center">
-  <img src="[https://skillicons.dev/icons?i=python,opencv,linux,git,github](https://skillicons.dev/icons?i=python,opencv,linux,git,github)" alt="Technology stack" />
+<img src="https://skillicons.dev/icons?i=python,opencv,linux,git,github" alt="Technology stack" />
 </p>
-
 | Technology | Purpose |
 | :--- | :--- |
 | **Python 3** | Main programming language |
@@ -290,17 +289,17 @@ ros2 run robot_perception obstacle_detector
 
 ## ◈ 10 — DEVELOPMENT ROADMAP
 
-- [ ] Environment setup
-- [ ] Robot simulation
-- [ ] Camera integration
-- [ ] ROS 2 image subscription
-- [ ] OpenCV image processing
-- [ ] Obstacle detection
-- [ ] Bounding box visualization
-- [ ] ROS 2 detection publishing
-- [ ] Robot response
-- [ ] Performance testing
-- [ ] Final demonstration
+Environment setup
+Robot simulation
+Camera integration
+ROS 2 image subscription
+OpenCV image processing
+Obstacle detection
+Bounding box visualization
+ROS 2 detection publishing
+Robot response
+Performance testing
+Final demonstration
 
 ---
 
@@ -334,23 +333,21 @@ The project may be extended with:
 
 ## ◈ 13 — REFERENCES
 
-- [OpenCV Documentation](https://docs.opencv.org/)
-- [ROS 2 Documentation](https://docs.ros.org/)
-- [Gazebo Documentation](https://gazebosim.org/docs)
-- [Nav2 Documentation](https://docs.nav2.org/)
-- [The Construct](https://www.theconstruct.ai/)
-
----
+OpenCV Documentation
+ROS 2 Documentation
+Gazebo Documentation
+Nav2 Documentation
+The Construct
 
 <p align="center">
-  <br />
-  <img src="[https://img.shields.io/badge/BUILT_WITH-PYTHON-3776AB?style=flat-square&logo=python&logoColor=white](https://img.shields.io/badge/BUILT_WITH-PYTHON-3776AB?style=flat-square&logo=python&logoColor=white)" alt="Built with Python" />
-  <img src="[https://img.shields.io/badge/POWERED_BY-ROS_2-22314E?style=flat-square](https://img.shields.io/badge/POWERED_BY-ROS_2-22314E?style=flat-square)" alt="Powered by ROS 2" />
-  <img src="[https://img.shields.io/badge/VISION-OPENCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white](https://img.shields.io/badge/VISION-OPENCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)" alt="Vision OpenCV" />
-  <br /><br />
-  <strong>VISION//BOT</strong>
-  <br />
-  <sub>Giving machines the ability to see.</sub>
-  <br /><br />
-  <sub>Robotics • Computer Vision • Perception</sub>
+<br/>
+<img src="https://img.shields.io/badge/BUILT_WITH-PYTHON-3776AB?style=flat-square&logo=python&logoColor=white"/>
+<img src="https://img.shields.io/badge/POWERED_BY-ROS_2-22314E?style=flat-square"/>
+<img src="https://img.shields.io/badge/VISION-OPENCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white"/>
+<br/><br/>
+<strong>VISION//BOT</strong>
+<br/>
+<sub>Giving machines the ability to see.</sub>
+<br/><br/>
+<sub>Robotics • Computer Vision • Perception</sub>
 </p>
