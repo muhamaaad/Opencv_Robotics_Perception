@@ -2,13 +2,15 @@
 <p align="center"><strong>SEE THE WORLD. UNDERSTAND IT. REACT.</strong></p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/PROJECT-ROBOTICS-0B1220?style=for-the-badge&labelColor=0B1220" />
+<img src="https://img.shields.io/badge/TOPIC-PERCEPTION-0B1220?style=for-the-badge&labelColor=0B1220" />
 <img src="https://img.shields.io/badge/COMPUTER_VISION-OPENCV-38BDF8?style=for-the-badge&labelColor=0B1220" />
 <img src="https://img.shields.io/badge/ROBOTICS-ROS_2-8B5CF6?style=for-the-badge&labelColor=0B1220" />
 <img src="https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-22C55E?style=for-the-badge&labelColor=0B1220" />
 </p>
+
+<!-- TODO: Add docs/images/hero.gif once you have a working simulation. If the file does not exist yet, DELETE this block, otherwise GitHub shows a broken image. -->
 <p align="center">
-  <img src="docs/images/hero.gif" width="100%" alt="VISION BOT - Autonomous Robot Perception Demo" />
+  <img src="docs/images/hero.gif" width="100%" alt="VISION BOT - Robot Perception Demo" />
 </p>
 
 <p align="center">
@@ -18,9 +20,11 @@
 </p>
 
 <p align="center">
+<a href="#course-context">Course Context</a> •
 <a href="#overview">Overview</a> •
 <a href="#features">Features</a> •
 <a href="#architecture">Architecture</a> •
+<a href="#how-detection-works">Detection</a> •
 <a href="#demo">Demo</a> •
 <a href="#installation">Installation</a> •
 <a href="#team">Team</a>
@@ -28,22 +32,39 @@
 
 ---
 
+<a id="course-context"></a>
+## ◈ 00 — COURSE CONTEXT
+
+This project was developed as a school task for The Construct's course list, under the **Perception** topic.
+
+| | |
+| :--- | :--- |
+| **Chosen topic** | Perception |
+| **Course used** | **[COURSE NAME]** on [The Construct](https://app.theconstructsim.com/en/course/linux-robotics/details/#/Courses) |
+| **Course concepts applied** | [e.g. ROS 2 image topics, `cv_bridge`, OpenCV image processing, Gazebo camera simulation] |
+| **Provided by the course** | [e.g. base simulation, robot model, tutorial code] |
+| **Built by us** | [e.g. obstacle detection logic, `/obstacle_detected` topic, stop behavior, testing] |
+
+> The robot's stop reaction exists only to **demonstrate that the perception output works**. The focus of this project is perception, not navigation.
+
+---
+
 <a id="overview"></a>
 ## ◈ 01 — OVERVIEW
 
-**VISION//BOT** is a computer vision and robotic perception project designed to give a simulated mobile robot the ability to understand its surroundings.
+**VISION//BOT** is a computer vision and robotic perception project that gives a simulated mobile robot the ability to understand its surroundings.
 
-Using a virtual RGB camera, OpenCV processes visual information, identifies potential obstacles, and extracts meaningful detection data. ROS 2 connects the perception pipeline with the robot's control system, allowing it to react to objects detected in its environment.
+A virtual RGB camera streams images into ROS 2. An OpenCV perception node processes each frame, identifies potential obstacles, and publishes the detection results. A simple controller listens to those results and stops the robot when an obstacle is detected.
 
-> **The mission is simple:** Turn raw camera images into intelligent robotic actions.
+> **The mission is simple:** turn raw camera images into useful robotic information.
 
 ### The Pipeline
 
 | INPUT | PROCESSING | OUTPUT |
 | :--- | :--- | :--- |
-| 📷 **Camera Feed** | 👁️ **OpenCV** | 🎯 **Object Detection** |
-| RGB Images | Image Processing | Bounding Boxes |
-| ROS 2 Messages | Perception Node | Robot Response |
+| 📷 **Camera Feed** | 👁️ **OpenCV** | 🎯 **Obstacle Detection** |
+| RGB images | Image processing | Bounding boxes |
+| ROS 2 messages | Perception node | Detection topic and robot response |
 
 ---
 
@@ -54,34 +75,36 @@ Using a virtual RGB camera, OpenCV processes visual information, identifies pote
   <tr>
     <td width="50%">
       <strong>👁️ Computer Vision</strong><br />
-      Process live camera images using OpenCV and Python.
+      Process camera images using OpenCV and Python.
     </td>
     <td width="50%">
       <strong>🚧 Obstacle Detection</strong><br />
-      Identify potential obstacles in the robot's field of view.
+      Identify obstacles in the robot's field of view.
     </td>
   </tr>
   <tr>
-    <td width="50%">
-      <strong>🎯 Object Recognition</strong><br />
-      Detect and optionally classify objects using YOLO.
-    </td>
     <td width="50%">
       <strong>🔗 ROS 2 Integration</strong><br />
       Exchange perception data between independent ROS 2 nodes.
     </td>
+    <td width="50%">
+      <strong>📦 Visual Output</strong><br />
+      Display bounding boxes, labels and detection status.
+    </td>
   </tr>
   <tr>
     <td width="50%">
-      <strong>📦 Visual Detection</strong><br />
-      Display bounding boxes, labels and detection information.
+      <strong>🛑 Robot Response</strong><br />
+      Publish a stop command when an obstacle is detected.
     </td>
     <td width="50%">
-      <strong>🛑 Robot Response</strong><br />
-      Trigger a stop command or basic avoidance behavior.
+      <strong>📊 Evaluation</strong><br />
+      Measure accuracy, precision, recall, FPS and latency.
     </td>
   </tr>
 </table>
+
+> **Not part of the current scope:** YOLO-based classification, tracking and navigation are listed under [Future Development](#future).
 
 ---
 
@@ -113,100 +136,122 @@ flowchart TB
 
 | MODULE | RESPONSIBILITY |
 | :--- | :--- |
-| **Camera Interface** | Captures visual data from the environment |
-| **Image Processor** | Converts and processes incoming images |
-| **Perception Engine** | Detects obstacles and objects |
+| **Camera Interface** | Receives visual data from the simulated camera |
+| **Image Processor** | Converts and preprocesses incoming images |
+| **Perception Engine** | Detects obstacles |
 | **ROS 2 Interface** | Publishes detection information |
-| **Robot Controller** | Handles basic robot reactions |
+| **Robot Controller** | Handles the basic stop reaction |
 | **Visualization** | Displays detection results in real time |
 
 ---
 
+<a id="how-detection-works"></a>
+## ◈ 04 — HOW DETECTION WORKS
 
-## ◈ 04 — TECHNOLOGY STACK
+<!-- TODO: Edit this section so it matches exactly what your obstacle_detector.py does. -->
+
+The perception node processes every incoming frame in these steps:
+
+1. **Convert** the ROS 2 image message to an OpenCV image using `cv_bridge`.
+2. **Preprocess** the frame: resize, convert color space (BGR → HSV or grayscale), and blur to reduce noise.
+3. **Segment** potential obstacles using [color thresholding / edge detection / background subtraction: *choose the method you used*].
+4. **Clean up** the mask with morphological operations (erode and dilate).
+5. **Find contours** and filter them by minimum area to remove noise.
+6. **Draw** bounding boxes and labels on the frame.
+7. **Publish** the result on `/obstacle_detected` and the annotated image for visualization.
+
+**Why this approach:** [Write 1 or 2 sentences, e.g. it is lightweight, runs in real time on a CPU, and needs no training data.]
+
+---
+
+## ◈ 05 — TECHNOLOGY STACK
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python_3-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3" />
   <img src="https://img.shields.io/badge/ROS_2-22314E?style=for-the-badge&logo=ros&logoColor=white" alt="ROS 2" />
   <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" alt="OpenCV" />
-  <img src="https://img.shields.io/badge/Gazebo-FF6F00?style=for-the-badge&logo=gazebo&logoColor=white" alt="Gazebo" />
+  <img src="https://img.shields.io/badge/Gazebo-FF6F00?style=for-the-badge&logoColor=white" alt="Gazebo" />
   <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy" />
   <img src="https://img.shields.io/badge/Ubuntu_Linux-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Ubuntu" />
 </p>
 
 | Layer | Technology | Role in Pipeline |
 | :--- | :--- | :--- |
-| **Core Language** | **Python 3** | Primary implementation for ROS 2 nodes and CV logic |
-| **Computer Vision** | **OpenCV**, **NumPy** | Frame preprocessing, segmentation, contour & obstacle detection |
-| **Robotics Middleware** | **ROS 2**, **`cv_bridge`** | Node communication, topic pub/sub, ROS↔OpenCV image conversion |
-| **Simulation & Viz** | **Gazebo**, **RViz 2** | Virtual robot/camera simulation and real-time data visualization |
-| **Optional AI** | **YOLO** | Extended object classification (phase 2 enhancement) |
+| **Core Language** | **Python 3** | ROS 2 nodes and computer vision logic |
+| **Computer Vision** | **OpenCV**, **NumPy** | Preprocessing, segmentation, contour and obstacle detection |
+| **Robotics Middleware** | **ROS 2**, **`cv_bridge`** | Node communication, topics, ROS ↔ OpenCV image conversion |
+| **Simulation and Visualization** | **Gazebo**, **RViz 2** | Virtual robot and camera, real-time data display |
+
 ---
 
 <a id="demo"></a>
-## ◈ 05 — LIVE DEMO
+## ◈ 06 — LIVE DEMO
 
+<!-- TODO: Record a short screen capture of the simulation, save it as docs/images/obstacle-detection.gif and uncomment the block below. -->
+
+<!--
 <p align="center">
   <img src="docs/images/obstacle-detection.gif" width="90%" alt="Obstacle detection demonstration" />
 </p>
+-->
 
-**What to look for:**
+**What the demo shows:**
 
-- Live camera input.
-- Detected objects highlighted with bounding boxes.
+- Live camera input from the simulated robot.
+- Detected obstacles highlighted with bounding boxes.
 - Detection labels and status.
-- Robot reaction to detected obstacles.
+- The robot stopping when an obstacle is detected.
 
 > *Demo media will be added after the first working simulation.*
 
 ---
 
-## ◈ 06 — ROS 2 COMMUNICATION
-
-The perception pipeline communicates through ROS 2 topics.
+## ◈ 07 — ROS 2 COMMUNICATION
 
 | TOPIC | TYPE | DESCRIPTION |
 | :--- | :--- | :--- |
 | `/camera/image_raw` | `sensor_msgs/msg/Image` | Incoming camera frames |
-| `/detections` | Custom / detection message | Detected objects |
 | `/obstacle_detected` | `std_msgs/msg/Bool` | Obstacle detection status |
 | `/cmd_vel` | `geometry_msgs/msg/Twist` | Robot velocity commands |
+| `/detections` *(optional)* | [custom message or `vision_msgs`, to be decided] | Detected object details |
 
-> *Final topic types and message definitions will be documented according to the implemented system.*
+> *Update this table to match the topics your final code actually uses.*
 
 ---
 
-## ◈ 07 — TESTING LAB
+## ◈ 08 — TESTING LAB
 
-The system will be evaluated under four different scenarios.
+The system is evaluated under four scenarios.
 
-| TEST | ENVIRONMENT | EXPECTED RESULT |
-| :---: | :--- | :--- |
-| **01** | Empty environment | No obstacle warning |
-| **02** | Single obstacle | Correct obstacle detection |
-| **03** | Multiple obstacles | Multiple detections |
-| **04** | Moving obstacle | Continuous detection updates |
+| TEST | ENVIRONMENT | EXPECTED RESULT | ACTUAL RESULT |
+| :---: | :--- | :--- | :--- |
+| **01** | Empty environment | No obstacle warning | *TBD* |
+| **02** | Single obstacle | Correct obstacle detection | *TBD* |
+| **03** | Multiple obstacles | Multiple detections | *TBD* |
+| **04** | Moving obstacle | Continuous detection updates | *TBD* |
 
 ### Performance Metrics
 
-```text
-Detection Accuracy    → Correct obstacle detections
-Precision             → Reliability of positive detections
-Recall                → Percentage of detected obstacles
-FPS                   → Processing speed
-Processing Latency    → Time per processed frame
-```
+| METRIC | MEANING | VALUE |
+| :--- | :--- | :--- |
+| **Accuracy** | Share of correct detections | *TBD* |
+| **Precision** | Reliability of positive detections | *TBD* |
+| **Recall** | Share of real obstacles detected | *TBD* |
+| **FPS** | Processing speed | *TBD* |
+| **Latency** | Time per processed frame | *TBD* |
 
-> *Actual performance values will be published after testing.*
+> *Replace every TBD with your measured values after testing.*
 
 ---
 
-## ◈ 08 — PROJECT STRUCTURE
+## ◈ 09 — PROJECT STRUCTURE
 
 ```text
-VISION-BOT/
+Opencv_Robotics_Perception/
 │
 ├── README.md
+├── requirements.txt
+├── .gitignore
 │
 ├── docs/
 │   └── images/
@@ -220,7 +265,6 @@ VISION-BOT/
 │           │   ├── camera_subscriber.py
 │           │   ├── obstacle_detector.py
 │           │   └── robot_controller.py
-│           │
 │           ├── launch/
 │           ├── config/
 │           ├── package.xml
@@ -230,33 +274,32 @@ VISION-BOT/
 │   ├── worlds/
 │   └── models/
 │
-├── tests/
-│
-├── requirements.txt
-└── .gitignore
+└── tests/
 ```
+
+> *Adjust this tree to match your real folders.*
 
 ---
 
 <a id="installation"></a>
-## ◈ 09 — INSTALLATION
+## ◈ 10 — INSTALLATION
 
 ### Requirements
 
 - Ubuntu Linux
 - ROS 2 (Humble or Jazzy)
 - Python 3
-- OpenCV
+- OpenCV and NumPy
 - Gazebo
 - RViz 2
 - `cv_bridge`
 - `colcon`
 
-### Clone Repository
+### Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/VISION-BOT.git
-cd VISION-BOT
+git clone https://github.com/muhamaaad/Opencv_Robotics_Perception.git
+cd Opencv_Robotics_Perception
 ```
 
 ### Install Dependencies
@@ -265,7 +308,7 @@ cd VISION-BOT
 pip install -r requirements.txt
 ```
 
-### Build ROS 2 Workspace
+### Build the ROS 2 Workspace
 
 ```bash
 cd ros2_ws
@@ -274,76 +317,84 @@ colcon build
 source install/setup.bash
 ```
 
-### Launch Simulation
+### Launch the Simulation
 
 ```bash
 ros2 launch robot_perception simulation.launch.py
 ```
 
-### Start Perception
+### Start the Perception Node
 
 ```bash
 ros2 run robot_perception obstacle_detector
 ```
 
-> *These commands represent the planned setup. Update them to match the actual ROS 2 package and launch files.*
+> *Replace these commands with the exact ones you ran if your package or launch file names differ.*
 
 ---
 
-## ◈ 10 — DEVELOPMENT ROADMAP
+## ◈ 11 — DEVELOPMENT ROADMAP
 
-Environment setup
-Robot simulation
-Camera integration
-ROS 2 image subscription
-OpenCV image processing
-Obstacle detection
-Bounding box visualization
-ROS 2 detection publishing
-Robot response
-Performance testing
-Final demonstration
+- [ ] Environment setup
+- [ ] Robot simulation
+- [ ] Camera integration
+- [ ] ROS 2 image subscription
+- [ ] OpenCV image processing
+- [ ] Obstacle detection
+- [ ] Bounding box visualization
+- [ ] ROS 2 detection publishing
+- [ ] Robot response (stop command)
+- [ ] Performance testing
+- [ ] Final demonstration
+
+> *Change `[ ]` to `[x]` as you finish each step.*
+
+---
+
+## ◈ 12 — KNOWN LIMITATIONS
+
+<!-- TODO: Replace with your real limitations. Honest limitations score better than none. -->
+
+- Detection works on a simulated camera and has not been tested on real hardware.
+- Classical OpenCV methods can be sensitive to lighting and background color.
+- The camera gives no depth information, so obstacle distance is not measured.
+
+---
+
+<a id="future"></a>
+## ◈ 13 — FUTURE DEVELOPMENT
+
+- YOLO-based object detection and classification.
+- Real-time object tracking.
+- Depth estimation and distance measurement.
+- Better robustness under changing lighting.
+- Integration with autonomous navigation (Nav2).
 
 ---
 
 <a id="team"></a>
-## ◈ 11 — THE TEAM
+## ◈ 14 — THE TEAM
 
-Two developers. One robotic vision system.
+| NAME | ROLE | FOCUS |
+| :--- | :--- | :--- |
+| **[Your name]** | Computer Vision Engineer | OpenCV, image processing, obstacle detection |
+| **[Teammate name]** | Robotics Engineer | ROS 2, Gazebo, camera integration, robot control |
 
-| ROLE | FOCUS |
-| :--- | :--- |
-| **Computer Vision Engineer** | OpenCV, image processing, object detection |
-| **Robotics Engineer** | ROS 2, Gazebo, camera integration, robot control |
-
-Both developers contribute to integration, testing, and documentation.
+Both developers contribute to integration, testing and documentation.
 
 ---
 
-## ◈ 12 — FUTURE DEVELOPMENT
+## ◈ 15 — REFERENCES
 
-The project may be extended with:
-
-- YOLO-based object detection.
-- Real-time object tracking.
-- Depth estimation.
-- Distance measurement.
-- Improved detection under changing lighting conditions.
-- Integration with autonomous navigation.
-- More advanced obstacle avoidance.
+- [The Construct: course catalog](https://app.theconstructsim.com/en/course/linux-robotics/details/#/Courses)
+- [OpenCV Documentation](https://docs.opencv.org/)
+- [ROS 2 Documentation](https://docs.ros.org/)
+- [Gazebo Documentation](https://gazebosim.org/docs)
+- [`cv_bridge` (ROS 2 vision_opencv)](https://github.com/ros-perception/vision_opencv)
 
 ---
-
-## ◈ 13 — REFERENCES
-
-OpenCV Documentation
-ROS 2 Documentation
-Gazebo Documentation
-Nav2 Documentation
-The Construct
 
 <p align="center">
-<br/>
 <img src="https://img.shields.io/badge/BUILT_WITH-PYTHON-3776AB?style=flat-square&logo=python&logoColor=white"/>
 <img src="https://img.shields.io/badge/POWERED_BY-ROS_2-22314E?style=flat-square"/>
 <img src="https://img.shields.io/badge/VISION-OPENCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white"/>
@@ -351,6 +402,4 @@ The Construct
 <strong>VISION//BOT</strong>
 <br/>
 <sub>Giving machines the ability to see.</sub>
-<br/><br/>
-<sub>Robotics • Computer Vision • Perception</sub>
 </p>
