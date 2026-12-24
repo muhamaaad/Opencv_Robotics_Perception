@@ -1,4 +1,5 @@
 import sys
+from collections import Counter, deque
 from pathlib import Path
 
 import cv2
@@ -61,6 +62,38 @@ def classify_color(frame, box):
         return "YELLOW"
     return "GREEN"
 
+# ---- Step 6: smoothing + decision ----
+HISTORY_LENGTH = 10          # look at the last 10 frames
+MIN_VOTES = 6                # a state must appear in at least 6 of them to be confirmed
+MAX_FRAMES_WITHOUT_LIGHT = 75  # keep the last decision ~3 s while the light is hidden
+DECISIONS = {"RED": "STOP", "YELLOW": "PREPARE TO STOP", "GREEN": "GO", "NONE": "CONTINUE"}
+
+
+def main_light_state(detections):
+    """The colour of the biggest (closest) classified traffic light in the frame."""
+    lit = [(bw * bh, color) for (x, y, bw, bh), color in detections if color != "NONE"]
+    if not lit:
+        return "NONE"
+    return max(lit)[1]
+
+
+def confirmed_state(history, previous):
+    """Change the state only when one colour wins enough recent frames."""
+    state, votes = Counter(history).most_common(1)[0]
+    if votes >= MIN_VOTES:
+        return state
+    return previous
+
+
+def draw_hud(frame, state):
+    h, w = frame.shape[:2]
+    cv2.rectangle(frame, (0, h - 60), (w, h), (0, 0, 0), -1)
+    cv2.putText(frame, DECISIONS[state], (20, h - 20),
+                cv2.FONT_HERSHEY_SIMPLEX, 1.2, DRAW_COLORS[state], 3)
+    cv2.putText(frame, f"light: {state}", (w - 220, h - 22),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
+
+
 def choose_video():
     if len(sys.argv) > 1:
         return sys.argv[1]
@@ -87,6 +120,10 @@ if not cap.isOpened():
     print(f"Could not open video: {VIDEO_PATH}")
     exit()
 
+history = deque(maxlen=HISTORY_LENGTH)
+state = "NONE"
+frames_without_light = 0
+
 while True:
     ok, frame = cap.read()
     if not ok:
@@ -94,12 +131,26 @@ while True:
 
     frame = cv2.resize(frame, (960, 540))
 
+    detections = []
     for box, confidence in detect_traffic_lights(frame):
         color = classify_color(frame, box)
+        detections.append((box, color))
         x, y, bw, bh = box
         cv2.rectangle(frame, (x, y), (x + bw, y + bh), DRAW_COLORS[color], 2)
         cv2.putText(frame, f"{color} {confidence:.2f}", (x, y - 5),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.5, DRAW_COLORS[color], 1)
+
+    frame_state = main_light_state(detections)
+    if frame_state == "NONE":
+        frames_without_light += 1
+        if frames_without_light > MAX_FRAMES_WITHOUT_LIGHT:
+            state = "NONE"
+            history.clear()
+    else:
+        frames_without_light = 0
+        history.append(frame_state)
+        state = confirmed_state(history, state)
+    draw_hud(frame, state)
 
     cv2.imshow("VISION//BOT", frame)
 
