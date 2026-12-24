@@ -29,7 +29,7 @@
 ---
 
 <a id="course-context"></a>
-<a id="course-context"></a>
+
 ## ◈ 00 — COURSE CONTEXT
 
 This project was developed as the final project for the course **Software Development for Intelligent Autonomous Vehicles (67006)**, taught by **Yuri Yurchenko**, under the **Perception** topic.
@@ -147,7 +147,6 @@ flowchart TB
 | **ROS 2 Interface** | Publishes the state and decision for other nodes |
 
 ---
-
 <a id="how-detection-works"></a>
 ## ◈ 04 — HOW DETECTION WORKS
 
@@ -158,7 +157,7 @@ Each frame goes through these steps:
 3. **Detect** candidate lights using **HSV color thresholding + contour / circle detection**.
 4. **Classify** the color by counting red, yellow, and green pixels inside each candidate in HSV space.
 5. **Filter** false positives by size, shape (circularity/aspect ratio), and position in the frame.
-6. **Smooth:** keep the state confirmed over the last `N` consecutive frames (while allowing hard real-time safety overrides to bypass the buffer).
+6. **Smooth:** keep the state confirmed over the last `N` consecutive frames.
 7. **Draw** the bounding box, color label, and driving decision on the frame.
 
 **Why this approach:** Classical HSV thresholding with contour filtering is lightweight, runs in real time on a CPU without requiring a GPU or labeled training dataset, and is easy to tune via configuration parameters.
@@ -167,7 +166,7 @@ Each frame goes through these steps:
 <a id="decision-logic"></a>
 ## ◈ 05 — DECISION LOGIC
 
-| CONFIRMED STATE | DECISION | VEHICLE RESPONSE (DEMO) |
+| CONFIRMED STATE | DECISION | VEHICLE RESPONSE |
 | :--- | :--- | :--- |
 | `RED` | `STOP` | Linear velocity → 0 |
 | `YELLOW` | `PREPARE_TO_STOP` | Reduce speed |
@@ -375,8 +374,8 @@ ros2 run traffic_light_perception traffic_light_node
 
 | NAME | ROLE | FOCUS |
 | :--- | :--- | :--- |
-| **Muhamad Ebaria** | Computer Vision Engineer | Detection, color classification, evaluation |
-| **Tal harush** | Robotics Engineer | Decision logic, ROS 2 integration, visualization |
+| **Muhamad Egbaria** | Computer Vision Engineer | Detection, color classification, evaluation |
+| **Tal Harush** | Robotics Engineer | Decision logic, ROS 2 integration, visualization |
 
 Both developers contribute to integration, testing and documentation.
 
