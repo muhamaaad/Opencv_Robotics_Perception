@@ -8,10 +8,6 @@
 <img src="https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-22C55E?style=for-the-badge&labelColor=0B1220" />
 </p>
 
-<!-- TODO: Add docs/images/hero.gif once you have a working demo, then add this line back here:
-<p align="center"><img src="docs/images/hero.gif" width="100%" alt="VISION BOT - Traffic Light Detection Demo" /></p>
--->
-
 <p align="center">
   <strong>Intelligent Traffic Light Detection and Decision-Making System for Autonomous Vehicles</strong>
   <br />
@@ -38,7 +34,7 @@
 
 This project was developed as the final project for the course **Software Development for Intelligent Autonomous Vehicles (67006)**, taught by **Yuri Yurchenko**, under the **Perception** topic.
 
-| | |
+
 | :--- | :--- |
 | **Course** | Software Development for Intelligent Autonomous Vehicles (67006) |
 | **Lecturer** | Yuri Yurchenko |
@@ -71,10 +67,10 @@ The system receives images or video from a camera (a recorded driving clip, a da
 
 | Detected light | Decision |
 | :---: | :--- |
-| 🔴 **RED** | **STOP** before the stop line |
-| 🟡 **YELLOW** | **PREPARE TO STOP** |
-| 🟢 **GREEN** | **GO** with caution |
-| ⚪ **NONE** | Continue, keep scanning |
+| 🔴  **RED** | **STOP** before the stop line |
+| 🟡  **YELLOW** | **PREPARE TO STOP** |
+| 🟢  **GREEN** | **GO** with caution |
+| ⚪  **NONE** | Continue, keep scanning |
 
 ---
 
@@ -204,13 +200,7 @@ Each frame goes through these steps:
 <a id="demo"></a>
 ## ◈ 07 — LIVE DEMO
 
-<!-- TODO: Record a short screen capture, save it as docs/images/traffic-light-demo.gif and uncomment the block below. -->
 
-<!--
-<p align="center">
-  <img src="docs/images/traffic-light-demo.gif" width="90%" alt="Traffic light detection demonstration" />
-</p>
--->
 
 **What the demo shows:**
 
@@ -218,7 +208,7 @@ Each frame goes through these steps:
 - Traffic lights highlighted with bounding boxes and color labels.
 - The system's decision (STOP / PREPARE TO STOP / GO) shown on screen.
 
-> *Demo media will be added after the first working version.*
+
 
 ---
 
@@ -343,15 +333,15 @@ ros2 run traffic_light_perception traffic_light_node
 
 ## ◈ 12 — DEVELOPMENT ROADMAP
 
-- [ ] Environment setup
-- [ ] Collect test images and driving clips
-- [ ] Traffic light detection
-- [ ] Red / yellow / green classification
-- [ ] Temporal smoothing
-- [ ] Decision logic
+- [X] Environment setup
+- [X] Collect test images and driving clips
+- [X] Traffic light detection
+- [X] Red / yellow / green classification
+- [X] Temporal smoothing
+- [X] Decision logic
 - [ ] On-screen visualization
-- [ ] ROS 2 node and topics
-- [ ] Performance testing
+- [X] ROS 2 node and topics
+- [X] Performance testing
 - [ ] Final demonstration
 
 > *Change `[ ]` to `[x]` as you finish each step.*
@@ -385,20 +375,20 @@ ros2 run traffic_light_perception traffic_light_node
 
 | NAME | ROLE | FOCUS |
 | :--- | :--- | :--- |
-| **[Your name]** | Computer Vision Engineer | Detection, color classification, evaluation |
-| **[Teammate name]** | Robotics Engineer | Decision logic, ROS 2 integration, visualization |
+| **Muhamad Ebaria** | Computer Vision Engineer | Detection, color classification, evaluation |
+| **Tal Abush** | Robotics Engineer | Decision logic, ROS 2 integration, visualization |
 
 Both developers contribute to integration, testing and documentation.
 
 ---
-
+<!-- 
 ## ◈ 16 — REFERENCES
 
 - [The Construct: course catalog](https://app.theconstructsim.com/en/course/linux-robotics/details/#/Courses)
 - [OpenCV Documentation](https://docs.opencv.org/)
 - [ROS 2 Documentation](https://docs.ros.org/)
 - [`cv_bridge` (ROS 2 vision_opencv)](https://github.com/ros-perception/vision_opencv)
-
+ -->
 ---
 
 <p align="center">
