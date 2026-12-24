@@ -33,20 +33,22 @@
 ---
 
 <a id="course-context"></a>
+<a id="course-context"></a>
 ## ◈ 00 — COURSE CONTEXT
 
-This project was developed as the final project of the course **Software Development for Intelligent Autonomous Vehicles (67006)**, under the **Perception** topic from The Construct's course list.
+This project was developed as the final project for the course **Software Development for Intelligent Autonomous Vehicles (67006)**, taught by **Yuri Yurchenko**, under the **Perception** topic.
 
 | | |
 | :--- | :--- |
+| **Course** | Software Development for Intelligent Autonomous Vehicles (67006) |
+| **Lecturer** | Yuri Yurchenko |
 | **Chosen topic** | Perception |
-| **Course used** | **[COURSE NAME]** on [The Construct](https://app.theconstructsim.com/en/course/linux-robotics/details/#/Courses) |
-| **Course concepts applied** | [e.g. ROS 2 image topics, `cv_bridge`, OpenCV color spaces and image processing] |
-| **Provided by the course** | [e.g. base simulation, robot model, tutorial code] |
-| **Built by us** | [e.g. traffic light detection, color classification, decision logic, `/traffic_light_state` topic, testing] |
+| **Environment** | Local Linux / Bash terminal (ROS 2 + OpenCV) |
+| **Course concepts applied** | ROS 2 image topics, `cv_bridge`, OpenCV color spaces and image processing |
+| **Provided by the course** | None (built and run locally) |
+| **Built by us** | Traffic light detection, color classification, dynamic decision logic, `/traffic_light_state` & `/driving_decision` topics, testing |
 
 > The focus of this project is **perception and decision-making**: understanding what the traffic light shows and choosing the correct reaction. Vehicle control is used only to demonstrate the decision.
-
 ---
 
 <a id="overview"></a>
