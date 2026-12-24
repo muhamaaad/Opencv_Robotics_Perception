@@ -190,15 +190,15 @@ Each frame goes through these steps:
   <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy" />
   <img src="https://img.shields.io/badge/ROS_2-22314E?style=for-the-badge&logo=ros&logoColor=white" alt="ROS 2" />
   <img src="https://img.shields.io/badge/Ubuntu_Linux-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Ubuntu" />
+  <img src="https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnu-bash&logoColor=white" alt="Bash" />
 </p>
 
 | Layer | Technology | Role in Pipeline |
 | :--- | :--- | :--- |
-| **Core Language** | **Python 3** | Detection, classification and decision logic |
+| **Core Language** | **Python 3** | Detection, classification, and decision logic |
 | **Computer Vision** | **OpenCV**, **NumPy** | Preprocessing, HSV thresholding, contours, drawing |
-| **Detection model** *(optional)* | [YOLO, if used] | Locating traffic lights in complex scenes |
 | **Robotics Middleware** | **ROS 2**, **`cv_bridge`** | Image topics, publishing state and decision |
-
+| **Environment & Tooling** | **Ubuntu Linux**, **Bash** | Local execution, virtual environment, setup scripts |
 ---
 
 <a id="demo"></a>
