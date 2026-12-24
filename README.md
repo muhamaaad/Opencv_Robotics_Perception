@@ -376,7 +376,7 @@ ros2 run traffic_light_perception traffic_light_node
 | NAME | ROLE | FOCUS |
 | :--- | :--- | :--- |
 | **Muhamad Ebaria** | Computer Vision Engineer | Detection, color classification, evaluation |
-| **Tal Abush** | Robotics Engineer | Decision logic, ROS 2 integration, visualization |
+| **Tal harush** | Robotics Engineer | Decision logic, ROS 2 integration, visualization |
 
 Both developers contribute to integration, testing and documentation.
 
