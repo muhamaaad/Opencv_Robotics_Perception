@@ -29,7 +29,6 @@
 ---
 
 <a id="course-context"></a>
-
 ## ◈ 00 — COURSE CONTEXT
 
 This project was developed as the final project for the course **Software Development for Intelligent Autonomous Vehicles (67006)**, taught by **Yuri Yurchenko**, under the **Perception** topic.
@@ -39,12 +38,13 @@ This project was developed as the final project for the course **Software Develo
 | **Course** | Software Development for Intelligent Autonomous Vehicles (67006) |
 | **Lecturer** | Yuri Yurchenko |
 | **Chosen topic** | Perception |
-| **Environment** | Local Linux / Bash terminal (ROS 2 + OpenCV) |
+| **Environment** | Local machine (Windows PowerShell / Linux Bash terminal) |
 | **Course concepts applied** | ROS 2 image topics, `cv_bridge`, OpenCV color spaces and image processing |
 | **Provided by the course** | None (built and run locally) |
-| **Built by us** | Traffic light detection, color classification, dynamic decision logic, `/traffic_light_state` & `/driving_decision` topics, testing |
+| **Built by us** | Traffic light detection, color classification, temporal smoothing, decision logic, HUD, testing |
 
 > The focus of this project is **perception and decision-making**: understanding what the traffic light shows and choosing the correct reaction. Vehicle control is used only to demonstrate the decision.
+
 ---
 
 <a id="overview"></a>
@@ -95,7 +95,7 @@ The system receives images or video from a camera (a recorded driving clip, a da
     </td>
     <td width="50%">
       <strong>⏱️ Temporal Smoothing</strong><br />
-      Confirm a state over several frames to avoid flickering decisions.
+      Confirm a state via majority voting over the last 10 frames to avoid flickering decisions.
     </td>
   </tr>
   <tr>
@@ -141,12 +141,13 @@ flowchart TB
 | **Image Input** | Reads frames from a video file, an image folder, or a ROS 2 camera topic |
 | **Traffic Light Detector** | Finds traffic lights in the frame and returns bounding boxes |
 | **Color Classifier** | Decides whether each light is red, yellow or green |
-| **Temporal Smoothing** | Confirms the state over the last N frames |
-| **Decision Module** | Converts the confirmed state into STOP / PREPARE / GO |
-| **Visualization** | Draws boxes, labels and the decision on the frame |
+| **Temporal Smoothing** | Majority voting across the last 10 frames (minimum 6 votes) with a 75-frame hold |
+| **Decision Module** | Converts the confirmed state into STOP / PREPARE_TO_STOP / GO / CONTINUE |
+| **Visualization** | Draws boxes, labels and the decision HUD on the frame |
 | **ROS 2 Interface** | Publishes the state and decision for other nodes |
 
 ---
+
 <a id="how-detection-works"></a>
 ## ◈ 04 — HOW DETECTION WORKS
 
@@ -154,13 +155,14 @@ Each frame goes through these steps:
 
 1. **Read** the frame (video file, image folder, or ROS 2 message converted with `cv_bridge`).
 2. **Preprocess:** resize, apply Gaussian blur to reduce noise, and convert BGR → HSV.
-3. **Detect** candidate lights using **HSV color thresholding + contour / circle detection**.
+3. **Detect** candidate lights using **YOLO11n (`models/yolo11n.onnx`)** / **HSV color thresholding + contour filtering**.
 4. **Classify** the color by counting red, yellow, and green pixels inside each candidate in HSV space.
 5. **Filter** false positives by size, shape (circularity/aspect ratio), and position in the frame.
-6. **Smooth:** keep the state confirmed over the last `N` consecutive frames.
+6. **Smooth:** apply majority voting across the last `10` frames (`MIN_VOTES = 6`) and hold the last confirmed state for up to `75` frames when the light is temporarily occluded.
 7. **Draw** the bounding box, color label, and driving decision on the frame.
 
-**Why this approach:** Classical HSV thresholding with contour filtering is lightweight, runs in real time on a CPU without requiring a GPU or labeled training dataset, and is easy to tune via configuration parameters.
+**Why this approach:** Lightweight inference on CPU keeps the pipeline runnable without a dedicated GPU, while HSV color classification and temporal majority voting reduce flickering on noisy frames.
+
 ---
 
 <a id="decision-logic"></a>
@@ -173,7 +175,7 @@ Each frame goes through these steps:
 | `GREEN` | `GO` | Keep normal speed |
 | `NONE` | `CONTINUE` | Keep speed, keep scanning |
 
-> A state changes only after it is confirmed in [N] consecutive frames, so a single wrong frame does not change the decision.
+> Instead of requiring `N` consecutive frames, the current `traffic-light-detection` branch uses **majority voting**: a color must appear in at least **6 out of the last 10 frames** (`HISTORY_LENGTH = 10`, `MIN_VOTES = 6`). When a traffic light is temporarily occluded, the system holds the last confirmed state for up to **75 frames** (`MAX_FRAMES_WITHOUT_LIGHT = 75`).
 
 ---
 
@@ -192,22 +194,20 @@ Each frame goes through these steps:
 | :--- | :--- | :--- |
 | **Core Language** | **Python 3** | Detection, classification, and decision logic |
 | **Computer Vision** | **OpenCV**, **NumPy** | Preprocessing, HSV thresholding, contours, drawing |
+| **Detection Model** | **YOLO11n (ONNX)** | Locating traffic lights (`models/yolo11n.onnx`) |
 | **Robotics Middleware** | **ROS 2**, **`cv_bridge`** | Image topics, publishing state and decision |
-| **Environment & Tooling** | **Ubuntu Linux**, **Bash** | Local execution, virtual environment, setup scripts |
+| **Environment & Tooling** | **Windows PowerShell / Ubuntu Linux** | Local execution and virtual environment |
+
 ---
 
 <a id="demo"></a>
 ## ◈ 07 — LIVE DEMO
-
-
 
 **What the demo shows:**
 
 - A driving video or camera stream as input.
 - Traffic lights highlighted with bounding boxes and color labels.
 - The system's decision (STOP / PREPARE TO STOP / GO) shown on screen.
-
-
 
 ---
 
@@ -229,24 +229,22 @@ Each frame goes through these steps:
 
 | TEST | INPUT | EXPECTED RESULT | ACTUAL RESULT |
 | :---: | :--- | :--- | :--- |
-| **01** | No traffic light in view | `NONE`, decision `CONTINUE` | *TBD* |
-| **02** | Red light | `RED`, decision `STOP` | *TBD* |
-| **03** | Yellow light | `YELLOW`, decision `PREPARE_TO_STOP` | *TBD* |
-| **04** | Green light | `GREEN`, decision `GO` | *TBD* |
-| **05** | Light changes red → green during the clip | Decision switches after confirmation | *TBD* |
-| **06** | Red objects that are not lights (cars, signs) | No false `RED` | *TBD* |
+| **01** | No traffic light in view | `NONE`, decision `CONTINUE` | *Not recorded in repo* |
+| **02** | Red light (`red_light.mp4`) | `RED`, decision `STOP` | *Not recorded in repo* |
+| **03** | Yellow light (`yellow_light.mp4`) | `YELLOW`, decision `PREPARE_TO_STOP` | *Not recorded in repo* |
+| **04** | Green light (`green_light.mp4`) | `GREEN`, decision `GO` | *Not recorded in repo* |
+| **05** | Light changes red → green during the clip | Decision switches after majority vote | *Not recorded in repo* |
+| **06** | Red objects that are not lights (cars, signs) | No false `RED` | *Not recorded in repo* |
 
 ### Performance Metrics
 
 | METRIC | MEANING | VALUE |
 | :--- | :--- | :--- |
-| **Precision** (per color) | Share of detections that were correct | *TBD* |
-| **Recall** (per color) | Share of real lights that were detected | *TBD* |
-| **Confusion matrix** | Which colors get mixed up | *TBD* |
-| **FPS** | Processing speed | *TBD* |
-| **Latency** | Time per processed frame | *TBD* |
-
-> *Replace every TBD with your measured values after testing.*
+| **Precision** (per color) | Share of detections that were correct | *Pending manual labeling (`data/labels.csv`)* |
+| **Recall** (per color) | Share of real lights that were detected | *Pending manual labeling (`data/labels.csv`)* |
+| **Confusion matrix** | Which colors get mixed up | *Pending manual labeling (`data/labels.csv`)* |
+| **FPS** | Processing speed (Intel i5-1135G7, CPU only) | **17.0 FPS** |
+| **Latency** | Time per processed frame (CPU only) | **58.7 ms** |
 
 ---
 
@@ -255,35 +253,15 @@ Each frame goes through these steps:
 ```text
 Opencv_Robotics_Perception/
 │
-├── README.md
-├── requirements.txt
 ├── .gitignore
-│
-├── docs/
-│   └── images/
-│
-├── data/
-│   └── samples/          # test images and short driving clips
-│
-├── src/
-│   ├── detector.py       # traffic light detection
-│   ├── classifier.py     # red / yellow / green classification
-│   ├── decision.py       # smoothing + decision logic
-│   └── main.py           # runs the pipeline on a video or image folder
-│
-├── ros2_ws/
-│   └── src/
-│       └── traffic_light_perception/
-│           ├── traffic_light_perception/
-│           │   └── traffic_light_node.py
-│           ├── launch/
-│           ├── package.xml
-│           └── setup.py
-│
-└── tests/
+├── README.md
+├── models/
+│   └── yolo11n.onnx      # YOLO11n model
+└── src/
+    └── main.py           # pipeline (smoothing, decision & HUD in `traffic-light-detection` branch)
 ```
 
-> *Adjust this tree to match your real folders.*
+> *Note: Local sample clips (`red_light.mp4`, `green_light.mp4`, `yellow_light.mp4`, `night_traffic.mp4`) live under `data/samples/` and are ignored by Git.*
 
 ---
 
@@ -292,41 +270,32 @@ Opencv_Robotics_Perception/
 
 ### Requirements
 
-- Ubuntu Linux
 - Python 3
-- OpenCV and NumPy
-- ROS 2 (Humble or Jazzy) and `cv_bridge`, for the ROS 2 part
+- Windows PowerShell (or Linux/Bash)
+- OpenCV, NumPy, and `requirements.txt` dependencies
 
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/muhamaaad/Opencv_Robotics_Perception.git
+git clone [https://github.com/muhamaaad/Opencv_Robotics_Perception.git](https://github.com/muhamaaad/Opencv_Robotics_Perception.git)
 cd Opencv_Robotics_Perception
 ```
 
-### Install Dependencies
+### Setup & Run (Windows PowerShell)
 
-```bash
+```powershell
+python -m venv venv
+venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+python src\main.py
 ```
 
-### Run on a Video
+### Sample Clips (local `data/samples/`, git-ignored)
 
-```bash
-python3 src/main.py --input data/samples/drive.mp4
-```
-
-### Run as a ROS 2 Node
-
-```bash
-cd ros2_ws
-source /opt/ros/$ROS_DISTRO/setup.bash
-colcon build
-source install/setup.bash
-ros2 run traffic_light_perception traffic_light_node
-```
-
-> *Replace these commands with the exact ones you ran if your file or package names differ.*
+- `red_light.mp4`
+- `green_light.mp4`
+- `yellow_light.mp4`
+- `night_traffic.mp4`
 
 ---
 
@@ -343,18 +312,15 @@ ros2 run traffic_light_perception traffic_light_node
 - [X] Performance testing
 - [ ] Final demonstration
 
-> *Change `[ ]` to `[x]` as you finish each step.*
-
 ---
 
 ## ◈ 13 — KNOWN LIMITATIONS
 
-<!-- TODO: Replace with your real limitations. Honest limitations score better than none. -->
-
-- Classical color thresholding is sensitive to lighting, night scenes and glare.
-- Red car lights and red signs can be confused with a red traffic light.
-- Very small or distant traffic lights are hard to detect.
-- The camera gives no depth, so the distance to the stop line is not measured.
+- **Nighttime detection:** In `night_traffic.mp4`, traffic lights were detected in only **57 out of 240 frames (24%)**.
+- **Partial bounding boxes:** Bounding boxes covering only part of a traffic light caused false `YELLOW` detections (a shape filter addresses this in the newer local version, not yet pushed to GitHub).
+- **Temporary occlusion:** When a bus blocked the traffic light, the decision alternated rapidly between `GO` and `CONTINUE` (resolved by the 75-frame state hold).
+- **No true depth:** Without camera calibration or depth sensors, distance to the stop line cannot be measured accurately.
+- **CPU bottleneck:** Processing runs at ~**17.0 FPS** (**58.7 ms/frame**) on an Intel i5-1135G7 CPU, bottlenecked by YOLO inference.
 
 ---
 
@@ -380,14 +346,13 @@ ros2 run traffic_light_perception traffic_light_node
 Both developers contribute to integration, testing and documentation.
 
 ---
-<!-- 
+
 ## ◈ 16 — REFERENCES
 
-- [The Construct: course catalog](https://app.theconstructsim.com/en/course/linux-robotics/details/#/Courses)
 - [OpenCV Documentation](https://docs.opencv.org/)
 - [ROS 2 Documentation](https://docs.ros.org/)
 - [`cv_bridge` (ROS 2 vision_opencv)](https://github.com/ros-perception/vision_opencv)
- -->
+
 ---
 
 <p align="center">
