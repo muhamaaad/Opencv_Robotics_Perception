@@ -155,20 +155,17 @@ flowchart TB
 <a id="how-detection-works"></a>
 ## ◈ 04 — HOW DETECTION WORKS
 
-<!-- TODO: Edit this section so it matches exactly what your code does. -->
-
 Each frame goes through these steps:
 
-1. **Read** the frame (video, image, or ROS 2 message converted with `cv_bridge`).
-2. **Preprocess:** resize, blur to reduce noise, and convert BGR → HSV.
-3. **Detect** candidate lights using [color thresholding + contour / circle detection, or a pretrained YOLO model: *choose the method you used*].
-4. **Classify** the color by counting red, yellow and green pixels inside each candidate in HSV space.
-5. **Filter** false positives by size, shape (roundness) and position in the frame.
-6. **Smooth:** keep the state that appears in most of the last N frames.
-7. **Draw** the bounding box, the color label and the decision on the frame.
+1. **Read** the frame (video file, image folder, or ROS 2 message converted with `cv_bridge`).
+2. **Preprocess:** resize, apply Gaussian blur to reduce noise, and convert BGR → HSV.
+3. **Detect** candidate lights using **HSV color thresholding + contour / circle detection**.
+4. **Classify** the color by counting red, yellow, and green pixels inside each candidate in HSV space.
+5. **Filter** false positives by size, shape (circularity/aspect ratio), and position in the frame.
+6. **Smooth:** keep the state confirmed over the last `N` consecutive frames (while allowing hard real-time safety overrides to bypass the buffer).
+7. **Draw** the bounding box, color label, and driving decision on the frame.
 
-**Why this approach:** [Write 1 or 2 sentences, e.g. HSV thresholding is lightweight, runs in real time on a CPU, and needs no training data.]
-
+**Why this approach:** Classical HSV thresholding with contour filtering is lightweight, runs in real time on a CPU without requiring a GPU or labeled training dataset, and is easy to tune via configuration parameters.
 ---
 
 <a id="decision-logic"></a>
