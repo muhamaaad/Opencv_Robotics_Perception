@@ -34,7 +34,7 @@
 
 This project was developed as the final project for the course **Software Development for Intelligent Autonomous Vehicles (67006)**, taught by **Yuri Yurchenko**, under the **Perception** topic.
 
-
+| Topic | Description |
 | :--- | :--- |
 | **Course** | Software Development for Intelligent Autonomous Vehicles (67006) |
 | **Lecturer** | Yuri Yurchenko |
